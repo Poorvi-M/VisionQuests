@@ -1,0 +1,14 @@
+
+.git
+.github
+.venv
+venv
+__pycache__
+.pytest_cache
+**/__pycache__
+**/.pytest_cache
+**/tests
+**/test_*.py
+**/*.ipynb
+unet/
+classical/DRIVE/
