@@ -1,4 +1,4 @@
-const SEGMENT_ENDPOINT = "/segment";
+const SEGMENT_ENDPOINT = "/api/segment";
 const METHODS = ["classical", "unet", "both"];
 const ALGORITHMS = ["classical", "unet"];
 

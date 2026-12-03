@@ -7,11 +7,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: {
       proxy: {
-        "/segment": {
-          target: env.VITE_BACKEND_BASE_URL || "http://127.0.0.1:8000",
-          changeOrigin: true,
-        },
-        "/evaluation": {
+        "/api": {
           target: env.VITE_BACKEND_BASE_URL || "http://127.0.0.1:8000",
           changeOrigin: true,
         },

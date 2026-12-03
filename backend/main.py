@@ -18,11 +18,14 @@ from backend.services.evaluation import EvaluationDataError, run_dataset_evaluat
 app = FastAPI(
     title="VisionQuest API",
     description="Retinal Blood Vessel Segmentation",
-    version="1.0.0"
+    version="1.0.0",
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
 )
 
 
-@app.get("/")
+@app.get("/api/")
 def home():
     return {
         "message": "Welcome to VisionQuest API",
@@ -30,12 +33,12 @@ def home():
     }
 
 
-@app.get("/health")
+@app.get("/api/health")
 def health_check():
     return {"status": "healthy"}
 
 
-@app.post("/evaluation/dataset")
+@app.post("/api/evaluation/dataset")
 def evaluate_drive_validation():
     """Evaluate the fixed four-image DRIVE validation subset."""
     try:
@@ -46,7 +49,7 @@ def evaluate_drive_validation():
         raise HTTPException(status_code=500, detail="Dataset evaluation failed while running both algorithms.") from exc
 
 
-@app.post("/upload")
+@app.post("/api/upload")
 async def upload_image(file: UploadFile = File(...)):
     try:
         image, image_format = await decode_uploaded_image(file)
@@ -71,7 +74,7 @@ async def upload_image(file: UploadFile = File(...)):
         )
 
 
-@app.post("/segment")
+@app.post("/api/segment")
 async def segment_upload(
     file: UploadFile = File(...),
     method: Literal["classical", "unet", "both"] = Form(...),
