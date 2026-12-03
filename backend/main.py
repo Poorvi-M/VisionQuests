@@ -1,4 +1,4 @@
-
+from fastapi.middleware.cors import CORSMiddleware
 import base64
 from io import BytesIO
 from typing import Literal
@@ -23,7 +23,13 @@ app = FastAPI(
     redoc_url="/api/redoc",
     openapi_url="/api/openapi.json",
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/api/")
 def home():
