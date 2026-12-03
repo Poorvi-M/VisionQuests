@@ -1,4 +1,4 @@
-const SEGMENT_ENDPOINT = "/api/segment";
+const SEGMENT_ENDPOINT = `${import.meta.env.VITE_API_BASE_URL}/api/segment`;
 const METHODS = ["classical", "unet", "both"];
 const ALGORITHMS = ["classical", "unet"];
 

@@ -1,4 +1,4 @@
-const ENDPOINT = "/api/evaluation/dataset";
+const ENDPOINT = `${import.meta.env.VITE_API_BASE_URL}/api/evaluation/dataset`;
 const EXPECTED_IDS = [26, 30, 37, 40];
 const ALGORITHMS = ["classical", "unet"];
 const METRICS = ["dice", "iou", "sensitivity", "specificity"];
